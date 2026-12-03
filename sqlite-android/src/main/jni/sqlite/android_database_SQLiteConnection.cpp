@@ -30,6 +30,9 @@
 #include "android_database_SQLiteCommon.h"
 #include "CursorWindow.h"
 
+extern "C" {
+    int sqlite3_spellfix_init(sqlite3 *db, char **pzErrMsg, const sqlite3_api_routines *pApi);
+}
 // Set to 1 to use UTF16 storage for localized indexes.
 #define UTF16_STORAGE 0
 
@@ -138,7 +141,9 @@ static jlong nativeOpen(JNIEnv* env, jclass clazz, jstring pathStr, jint openFla
 
     const char* pathChars = env->GetStringUTFChars(pathStr, NULL);
     const char* labelChars = env->GetStringUTFChars(labelStr, NULL);
-
+    // ADD THIS LINE HERE:
+    // This ensures every connection opened by this JNI knows about spellfix
+    sqlite3_auto_extension(reinterpret_cast<void(*)()>(sqlite3_spellfix_init));
     sqlite3* db;
     int err = sqlite3_open_v2(pathChars, &db, openFlags, NULL);
     if (err != SQLITE_OK) {

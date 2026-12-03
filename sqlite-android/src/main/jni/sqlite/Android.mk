@@ -31,7 +31,8 @@ sqlite_flags := \
     -DSQLITE_MAX_EXPR_DEPTH=0 \
     -DSQLITE_USE_ALLOCA \
     -DSQLITE_ENABLE_BATCH_ATOMIC_WRITE \
-    -O3
+    -O3 \
+	-DSQLITE_ENABLE_SPELLFIX1
 
 LOCAL_CFLAGS += $(sqlite_flags)
 LOCAL_CFLAGS += -Wno-unused-parameter -Wno-int-to-pointer-cast
@@ -54,9 +55,10 @@ LOCAL_SRC_FILES:= \
 	android_database_CursorWindow.cpp \
 	CursorWindow.cpp \
 	JNIHelp.cpp \
-	JNIString.cpp
+	JNIString.cpp \
 
 LOCAL_SRC_FILES += sqlite3.c
+LOCAL_SRC_FILES += spellfix1.c
 
 LOCAL_C_INCLUDES += $(LOCAL_PATH)
 
